@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Breakout</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud" aria-label="Marcador y controles del juego">
+      <div class="hud__brand">
+        <span class="hud__tag">ARCADE</span>
+        <h1 class="hud__title">NEON BREAKOUT</h1>
+      </div>
+
+      <dl class="hud__stats">
+        <div class="stat-card stat-card--cyan">
+          <dt>Puntos</dt>
+          <dd id="score-value">0</dd>
+        </div>
+        <div class="stat-card stat-card--magenta">
+          <dt>Récord</dt>
+          <dd id="highscore-value">0</dd>
+        </div>
+        <div class="stat-card stat-card--lime">
+          <dt>Nivel</dt>
+          <dd id="level-value">1</dd>
+        </div>
+        <div class="stat-card stat-card--amber">
+          <dt>Vidas</dt>
+          <dd id="lives-value">3</dd>
+        </div>
+      </dl>
+
+      <div class="hud__actions">
+        <button
+          id="sound-toggle"
+          class="neon-btn neon-btn--ghost"
+          type="button"
+          aria-pressed="true"
+          aria-label="Activar o desactivar sonido"
+        >
+          Sonido: ON
+        </button>
+        <button
+          id="pause-toggle"
+          class="neon-btn neon-btn--ghost"
+          type="button"
+          disabled
+        >
+          Pausa
+        </button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <section class="stage-frame" aria-label="Área de juego">
+        <canvas
+          id="game-canvas"
+          class="stage-frame__canvas"
+          width="480"
+          height="640"
+          aria-label="Tablero de Neon Breakout"
+        ></canvas>
+
+        <div
+          id="game-overlay"
+          class="overlay"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="overlay-title"
+        >
+          <div class="overlay__card">
+            <p id="overlay-kicker" class="overlay__kicker">MODO ARCADE</p>
+            <h2 id="overlay-title" class="overlay__title">ROMPE LA MATRIZ</h2>
+            <p id="overlay-message" class="overlay__message">
+              Desliza el dedo, mueve el ratón o usa las flechas / A-D para controlar la paleta. Pulsa Espacio o toca para lanzar la bola.
+            </p>
+            <button id="start-btn" class="neon-btn neon-btn--primary" type="button">
+              Iniciar Juego
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="touch-bar" aria-label="Controles táctiles">
+        <button id="touch-left" class="neon-btn touch-bar__btn" type="button" aria-label="Mover a la izquierda">
+          ◀ Izq
+        </button>
+        <button id="touch-launch" class="neon-btn neon-btn--accent touch-bar__btn" type="button">
+          Lanzar
+        </button>
+        <button id="touch-right" class="neon-btn touch-bar__btn" type="button" aria-label="Mover a la derecha">
+          Der ▶
+        </button>
+      </nav>
+
+      <aside class="music-deck" aria-label="Banda sonora José José">
+        <div class="music-deck__header">
+          <span class="music-deck__badge">MÚSICA</span>
+          <span class="music-deck__title">José José — Local</span>
+        </div>
+
+        <div class="music-deck__controls">
+          <label for="music-file-input" class="neon-btn neon-btn--accent music-deck__upload">
+            Cargar canción
+          </label>
+          <input
+            id="music-file-input"
+            class="sr-only"
+            type="file"
+            accept="audio/*"
+            multiple
+          />
+          <button id="music-skip-btn" class="neon-btn music-deck__skip" type="button" disabled>
+            Otro momento
+          </button>
+        </div>
+
+        <div class="music-deck__track-box">
+          <div class="music-deck__track-meta">
+            <span id="music-track-name" class="music-deck__track-name">Sin canción cargada</span>
+            <span id="music-time" class="music-deck__time">0:00 / 0:00</span>
+          </div>
+          <div class="music-deck__progress" aria-hidden="true">
+            <div id="music-progress-fill" class="music-deck__progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="music-deck__footer">
+          <p id="music-status" class="music-deck__status">
+            Elige uno o más MP3/WAV y sonarán en cada choque o punto.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer-hints">
+      <span>Controles: Táctil / Ratón / ← → o A D</span>
+      <span>Pausa: P o Esc</span>
+    </footer>
+  </div>
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
